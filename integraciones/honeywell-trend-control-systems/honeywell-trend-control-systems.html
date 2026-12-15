@@ -197,6 +197,124 @@
     font-size: 14px;
     color: var(--text-pending);
   }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 780px) {
+    .resources-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .resources-grid { grid-template-columns: 1fr; }
+  }
+
+  .resource-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.15s ease;
+  }
+  .resource-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .resource-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--placeholder-bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .resource-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .resource-thumb--white {
+    background: #ffffff;
+  }
+
+  .resource-thumb-img--contain {
+    object-fit: contain;
+    padding: 14px;
+  }
+
+  .resource-source {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .resource-info {
+    padding: 14px 16px 16px 16px;
+  }
+
+  .resource-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 4px 0;
+  }
+
+  .resource-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .resources-note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .resource-card--pending {
+    border-style: dashed;
+    border-color: var(--pending-border);
+    cursor: default;
+  }
+  .resource-card--pending:hover {
+    box-shadow: none;
+  }
+
+  .resource-thumb--pending {
+    background: var(--pending-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pending-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-pending);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .resource-card--pending .resource-title,
+  .resource-card--pending .resource-meta {
+    color: var(--text-muted);
+  }
 </style>
 <style>
   .lang-switch{
@@ -294,6 +412,25 @@
 
       </div>
 
+    </div>
+
+    <!-- Recursos relacionados -->
+    <div class="ficha-resources">
+      <h2>Recursos relacionados</h2>
+      <div class="resources-grid">
+
+        <a href="https://www.inbiotair.com/es/case-studies/espacios-evalore-elecnor" target="_blank" class="resource-card">
+          <div class="resource-thumb">
+            <img src="https://cdn.prod.website-files.com/62cd3926b5783269eca104ea/69984d5edc67812d681b2798_header.jpg" alt="Espacios Evalore &amp; Elecnor" class="resource-thumb-img">
+            <span class="resource-source">Caso de estudio</span>
+          </div>
+          <div class="resource-info">
+            <p class="resource-title">Espacios Evalore &amp; Elecnor</p>
+            <p class="resource-meta">Integración de la calidad del aire en el BMS para LEED y WELL Gold en la nueva sede de TM Grupo · InBiot</p>
+          </div>
+        </a>
+
+      </div>
     </div>
 
   </div>
